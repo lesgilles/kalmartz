@@ -1,0 +1,41 @@
+<nav class="vertical-menu" [class.open]="isMenuOpen">
+  <div class="menu-header" (click)="toggleMenu()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+    <span>All Categories</span>
+  </div>
+  <div class="menu-content">
+    <ul class="menu-list">
+      <li *ngIf="isLoading"><a href="#" class="text-muted">Loading categories...</a></li>
+      <li *ngFor="let cat of displayedCategories"><a href="#">{{ cat.name }}</a></li>
+      <li *ngIf="!isLoading && categories.length === 0"><a href="#">No categories found</a></li>
+      
+      <!-- View All Button -->
+      <li *ngIf="categories.length > 10" class="view-all-item">
+        <a href="#" class="view-all-link" (click)="openModal($event)">
+          View All Categories <span class="arrow">→</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Modal Overlay -->
+<div class="category-modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+  <div class="category-modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>All Categories</h2>
+      <button class="close-modal-btn" (click)="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <ul class="modal-category-grid">
+        <li *ngFor="let cat of categories">
+          <a href="#">{{ cat.name }} <span class="count" *ngIf="cat.count">({{ cat.count }})</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

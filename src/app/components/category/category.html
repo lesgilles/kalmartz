@@ -1,0 +1,41 @@
+<section class="category-section" [ngClass]="'theme-' + (index % 5)" *ngIf="categoryData">
+  <div class="container">
+    <div class="category-header">
+      <h2>{{ categoryData.name }}</h2>
+      <a href="#" class="view-all">View All in {{ categoryData.name }}</a>
+    </div>
+
+    <swiper-container
+      navigation="true"
+      pagination="false"
+      slides-per-view="1.2"
+      space-between="12"
+      breakpoints='{
+        "480": { "slidesPerView": 2 },
+        "768": { "slidesPerView": 3 },
+        "1024": { "slidesPerView": 4 }
+      }'
+      class="product-swiper"
+    >
+      <swiper-slide *ngFor="let product of categoryData.products">
+        <div class="product-card">
+          <div class="product-image">
+            <img [src]="product.image" [alt]="product.name" />
+            <button class="wishlist-btn">♡</button>
+          </div>
+          <div class="product-details">
+            <h3>{{ product.name }}</h3>
+            <div class="rating">
+              <span class="stars">★★★★☆</span>
+              <span class="reviews">({{ (product.id * 13) % 200 + 10 }})</span>
+            </div>
+            <div class="price-action">
+              <span class="price">{{ product.price | currency:'NGN':'symbol-narrow':'1.0-0' }}</span>
+              <button class="add-to-cart-btn">Add</button>
+            </div>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+</section>

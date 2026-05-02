@@ -1,0 +1,17 @@
+<main>
+  <app-next-top></app-next-top> 
+  <app-shop-by-category></app-shop-by-category>
+  <app-deals></app-deals> 
+  <!-- Batch loaded category sections -->
+  <ng-container *ngFor="let cat of displayedCategories; let i = index">
+    <app-category [categoryData]="cat" [index]="i"></app-category>
+  </ng-container>
+
+  <div #loadMoreAnchor class="load-more-container" *ngIf="hasMore">
+    <div class="loading-state" *ngIf="isLoading" style="text-align: center; padding: 20px 0; color: #6b7280;">
+      Loading more categories...
+    </div>
+  </div>
+
+  <app-newsletter></app-newsletter>
+</main>

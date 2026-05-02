@@ -1,0 +1,16 @@
+:root {
+  --primary-blue: #2563eb;
+  --secondary-orange: #f97316;
+  --bg-white: #ffffff;
+  --text-dark: #1e293b;
+  --text-gray: #64748b;
+  --border-light: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  padding-top: 107px;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  font-family: 'Inter', -apple-system, sans-serif;
+}
